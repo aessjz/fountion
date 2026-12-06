@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一个人就是一个矩阵 · 短视频矩阵工具</title>
+<title>一个人就是一个矩阵 · 奇异点AI多维剪辑工具</title>
 <style>
   :root{--bg:#0b1320;--card:#131e30;--line:rgba(255,255,255,.08);--tx:#e7edf7;--mut:#8fa0b8;--acc:#4f8cff;--acc2:#22d3ee}
   *{box-sizing:border-box}
   body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16294a 0%,var(--bg) 55%);color:var(--tx);
        font-size:16px;-webkit-text-size-adjust:100%;
        font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;line-height:1.75}
-  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+  .wrap{max-width:1200px;margin:0 auto;padding:56px 40px 80px}
   .brand{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);letter-spacing:1px}
   .brand b{color:var(--acc2);font-weight:600}
-  h1{font-size:42px;margin:26px 0 10px;letter-spacing:1px;font-weight:700;line-height:1.25}
+  h1{font-size:48px;margin:26px 0 10px;letter-spacing:1px;font-weight:700;line-height:1.25}
   h1 span{background:linear-gradient(90deg,#7fb2ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--mut);font-size:16px;margin:0 0 26px;max-width:660px}
+  .sub{color:var(--mut);font-size:17px;margin:0 0 26px;max-width:900px}
   .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:26px}
   .meta i{font-style:normal;color:var(--tx)}
   .dl{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#4f8cff,#22d3ee);
@@ -26,6 +26,10 @@
   .ghost{display:inline-flex;align-items:center;gap:8px;margin-left:12px;padding:15px 22px;border-radius:12px;
          border:1px solid var(--line);color:var(--tx);text-decoration:none;font-size:14px}
   .ghost:hover{border-color:rgba(79,140,255,.5)}
+  .dlrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+  .dlrow .ghost{margin-left:0}
+  .mirror{font-size:12.5px;color:var(--mut);margin:0 0 4px}
+  .mirror a{color:#9dc2ff;text-decoration:none;border-bottom:1px dashed rgba(157,194,255,.45)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:26px}
   .card h3{margin:0 0 12px;font-size:16px}
   .note{color:var(--mut);font-size:13.5px;margin:0 0 10px}
@@ -84,6 +88,9 @@
   .tbl .win{color:#22d3ee;font-weight:600}
   .badge{display:inline-block;font-size:12px;color:#9dc2ff;border:1px solid rgba(79,140,255,.35);
          background:rgba(79,140,255,.12);border-radius:8px;padding:3px 10px;margin:0 8px 8px 0}
+  .free{background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(79,140,255,.06));
+        border:1px solid rgba(34,211,238,.34);border-radius:16px;padding:24px 26px;margin-top:14px}
+  .free b.big{font-size:20px;color:#22d3ee}
   .cta{background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(34,211,238,.10));
        border:1px solid rgba(79,140,255,.32);border-radius:16px;padding:26px 26px;margin-top:30px}
   .cta h3{margin:0 0 8px;font-size:19px}
@@ -128,33 +135,42 @@
     .vs ul{font-size:14px}
     .vsline{font-size:18px;text-align:left;margin-top:16px;line-height:1.55}
     .vsnote{text-align:left;font-size:13px}
+    .free{padding:18px 16px}
   }
   @media (max-width:560px){.dl,.ghost{display:flex;justify-content:center;margin-left:0;margin-top:10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">短视频矩阵工具 <b>·</b> 超人 AI 实验室</div>
+  <div class="brand">奇异点AI多维剪辑工具 <b>·</b> 奇异点AI实验室</div>
 
   <h1>一个月的视频，<span>一小时干完</span></h1>
-  <p class="sub">用你自己的素材做多维混剪：一条素材裂变几百条不重复的成片，30 个平台一次铺开。不是复制，是真正能起量的优质裂变。</p>
+  <p class="sub">用你自己的素材做多维混剪：一条素材裂变上百条不重复的成片，15 个平台一次铺开。不是复制，是真正能起量的优质裂变。</p>
 
   <div class="meta">
-    <span>版本 <i>v1.5.5</i></span>
+    <span>版本 <i>v1.6.86</i></span>
     <span>系统 <i>Windows 10 / 11 · 64 位</i></span>
-    <span>算力 <i>无需购买</i></span>
+    <span>价格 <i>永久免费</i></span>
+    <span>安装 <i>一个 exe 搞定</i></span>
   </div>
 
+  <div class="dlrow">
+    <a class="dl" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe">免费下载 <small>安装版 exe · 905MB</small></a>
+    <a class="ghost" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/ShortsMatrixTool-1.6.86-Portable.zip">便携版 zip · 907MB</a>
+    <a class="ghost" href="https://github.com/aessjz/shorts-matrix-tool">GitHub 开源仓库</a>
+  </div>
+  <p class="mirror">国内下载慢？试试 <a href="https://ghfast.top/https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe">加速镜像下载</a>　·　安装包内已包含运行环境与全部模型，下载后无需再装任何东西</p>
+
   <div class="kpi" style="margin-top:26px">
-    <div><b>30</b><span>个平台一次分发</span></div>
+    <div><b>15</b><span>个平台一次分发</span></div>
     <div><b>500</b><span>单日成片上限（条）</span></div>
     <div><b>1h</b><span>干完一个月的量</span></div>
-    <div><b>0</b><span>按条计费的边际成本</span></div>
+    <div><b>0</b><span>元，终身免费使用</span></div>
   </div>
 
   <div class="vs">
     <div class="col bad">
-      <h4><span class="mark">✕</span>复制式裂变：数字人 / 搬运 / 套模板</h4>
+      <h4><span class="mark">✕</span>复制式裂变：套模板 / 搬运 / 一张脸重复发</h4>
       <ul>
         <li>同一张脸、同一段声音、同一条片子，改个标题重复发</li>
         <li>平台一眼识别：同质化、搬运、低质内容</li>
@@ -181,7 +197,7 @@
       <p class="note" style="color:#cfdaeb;margin:0">
         做视频真正贵的不是剪辑技术，而是重复劳动的时间：找素材、改开头、换封面、配字幕、导片、写标题、选话题、逐个平台上传。一条片子四十分钟，一天三条就到顶。
         <br><br>
-        同样的动作交给工具批量执行，一条素材就能裂变出几十到几百条不同的成片，30 个平台一次铺开。一天做一条变成一天做一百条，产量不是线性增长，是<b>倍增</b>。
+        同样的动作交给工具批量执行，一条素材就能裂变出几十到几百条不同的成片，15 个平台一次铺开。一天做一条变成一天做一百条，产量不是线性增长，是<b>倍增</b>。
         <br><br>
         省下来的时间，意味着自由，或者更大的财富——你可以用它去选更好的选题、谈更多的合作、做更高价值的事，而不是把命耗在导出进度条上。
       </p>
@@ -201,8 +217,8 @@
         <p>一段文字或一段录音，走完文案、配音、数字人口播、字幕、封面全流程。不用拍摄、不用补光、不用反复重录。</p>
       </div>
       <div class="item">
-        <h4>③ 30 个平台，一次铺完 <em>分发</em></h4>
-        <p>账号托管登录，成片一次性按平台规则分发，标题、话题、封面按平台分别填。发布这件事从「一下午」变成「一次点击」。</p>
+        <h4>③ 15 个平台，一次铺完 <em>分发</em></h4>
+        <p>账号托管登录，成片一次性按平台规则分发，标题、话题、封面按平台分别填。发布这件事从「一下午」变成「一次点击」。抖音、小红书、B 站已适配稳定，其余 12 个长尾平台同步支持。</p>
       </div>
       <div class="item">
         <h4>④ 本地素材库，越用越值钱 <em>复利</em></h4>
@@ -218,11 +234,11 @@
       <div><b>STEP 1</b>一批原始素材<i>›</i></div>
       <div><b>STEP 2</b>优质混剪成百版<i>›</i></div>
       <div><b>STEP 3</b>按平台补齐标题封面<i>›</i></div>
-      <div><b>STEP 4</b>30 平台同时铺开</div>
+      <div><b>STEP 4</b>15 平台同时铺开</div>
     </div>
     <div class="card">
       <p class="note" style="color:#cfdaeb;margin:0">
-        1 条素材 × 上百个版本 × 30 个平台 = <b style="color:#22d3ee">数千个曝光位</b>。
+        1 条素材 × 上百个版本 × 15 个平台 = <b style="color:#22d3ee">上千个曝光位</b>。
         过去一个月才铺出来的位置，现在一个小时就铺满。
         <br><br>
         AI 时代拼的不是「会不会用工具」，而是<b>把流量倍增能力装进日常动作里</b>。
@@ -237,38 +253,35 @@
     <table class="tbl">
       <tr><th>维度</th><th>过去单干</th><th>外包/团队</th><th class="win">本软件</th></tr>
       <tr><td>日更上限</td><td>1-3 条</td><td>10-20 条</td><td class="win">500 条</td></tr>
-      <tr><td>覆盖平台</td><td>2-3 个</td><td>3-5 个</td><td class="win">30 个</td></tr>
+      <tr><td>覆盖平台</td><td>2-3 个</td><td>3-5 个</td><td class="win">15 个</td></tr>
       <tr><td>一条素材的产出</td><td>1 条</td><td>3-5 条</td><td class="win">几十到几百条</td></tr>
       <tr><td>单条时间成本</td><td>30-60 分钟</td><td>沟通+返工</td><td class="win">近 0（批量出）</td></tr>
-      <tr><td>单条费用</td><td>自己的时间</td><td>按条付费</td><td class="win">0（买断后无限用）</td></tr>
+      <tr><td>单条费用</td><td>自己的时间</td><td>按条付费</td><td class="win">0（永久免费）</td></tr>
       <tr><td>扩矩阵方式</td><td>加班</td><td>加人加钱</td><td class="win">换素材、加账号</td></tr>
     </table>
   </div>
 
   <div class="sec" id="price">
-    <div class="tag">LICENSE</div>
-    <h2>无需算力，不按条计费，可无限使用</h2>
-    <div class="card">
+    <div class="tag">FREE · FOREVER</div>
+    <h2>永久免费，不限导出，永久更新</h2>
+    <div class="free">
       <p class="note" style="color:#cfdaeb;margin:0 0 12px">
-        多数矩阵工具按「条数」或「账号数」收费：你发得越多，付得越多，产能越高成本越高，这叫租金，不叫工具。
-        这套软件反过来——装在你自己电脑上跑，<b>不买云算力，不按条抽成，产量没有上限</b>。
+        <b class="big">免费版不是体验版。</b><br>
+        15 个平台发布、无限次导出、批量混剪、数字人口播、本地素材库、声音克隆，全部开放，没有一项锁在付费墙后面。
         <br><br>
-        今天的成片量从一天 3 条变成一天 500 条，成本却是一条也不多付。这就是产能提效真正的价值：把可变成本变成一次性投入。
+        不需要授权码，不需要激活，没有 7 天试用倒计时。下载、解压、启动，打开就是完整功能。
+        <br><br>
+        不买云算力、不按条抽成、不卖账号名额——软件装在你自己电脑上跑，剪得越多越省钱，而不是越贵。
       </p>
-      <span class="badge">无需额外算力</span>
-      <span class="badge">不按条计费</span>
-      <span class="badge">可无限使用</span>
+      <span class="badge">永久免费</span>
+      <span class="badge">无授权码 · 无试用</span>
       <span class="badge">不限导出次数</span>
-      <span class="badge">本地运行 · 离线可用</span>
-      <span class="badge">到期不锁历史数据</span>
-      <div style="margin-top:14px">
-        <p class="note" style="margin:0">
-          · <b>年授权</b>：先跑通一个账号、验证变现模型；<br>
-          · <b>永久授权</b>：已经稳定出片、要靠量抢流量的阶段，长期单条成本趋近于 0；<br>
-          · <b>多机 / 企业部署</b>：团队多台电脑同时跑，单独报价，含统一配置与更新服务。
-        </p>
-      </div>
-      <p class="note" style="margin:12px 0 0">具体价格按当前档位与机器数量报，加微信直接问，不走复杂流程。</p>
+      <span class="badge">本地运行 · 断网可用</span>
+      <span class="badge">模型全部内置</span>
+      <span class="badge">永久免费更新</span>
+      <p class="note" style="margin:14px 0 0">
+        安装包 905MB，把 Python 运行时、ffmpeg、语音识别和声音克隆模型一次打包在内——不用你自己配环境，也不用再下几十 G 的模型。
+      </p>
     </div>
   </div>
 
@@ -277,30 +290,31 @@
     <h2>三步装好，今天就能开始铺</h2>
     <div class="card">
       <ol class="steps">
-        <li>下载 zip，解压到任意文件夹（不要直接双击压缩包里的程序）。</li>
-        <li>双击 <code>短视频矩阵工具-超人AI实验室.exe</code>，云端参数已内置，首次启动直接可用，不需要填任何 Key。</li>
+        <li>点上面的「免费下载」，得到一个 905MB 的 <code>SingularityAIClipTool-1.6.86-Setup.exe</code>——运行环境、ffmpeg、全部模型都在里面，不用另外装任何东西。</li>
+        <li>双击运行，选一个目录（别放 <code>C:\Program Files</code>，权限会挡写入），它会自己解压并启动，浏览器自动打开软件界面。</li>
         <li>进「视频库」放素材 → 「混剪」批量出片 → 「发布」勾选平台，一次铺完。</li>
       </ol>
-      <p class="note" style="margin:10px 0 0">首次运行若提示 7 天试用，属正常；到期后在软件内输入授权码即可继续，历史素材与任务不会丢。</p>
+      <p class="note" style="margin:10px 0 0">素材、成片、账号登录态都保存在你选的目录里，不上传任何云端；换电脑整个文件夹拷走就能继续用。</p>
     </div>
   </div>
 
   <div class="cta">
-    <h3>把一个月，压进一小时</h3>
-    <p>需要安装包、授权报价，或者团队多机部署的方案，直接加微信说明情况，我按你的场景给方案。</p>
+    <h3>下载就能用，不用问价</h3>
+    <p>全部功能免费，直接下载安装即可。遇到安装报错、想要混剪模板或选题素材包，加微信找我。</p>
+    <p style="margin:0 0 14px"><a class="dl" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe" style="font-size:15px;padding:13px 24px">立即免费下载 <small>905MB</small></a></p>
     <p style="margin:0;color:#cfdaeb;font-size:15px">客服微信：<b style="color:#22d3ee;font-size:18px;letter-spacing:1px">DAJNG182</b></p>
   </div>
 
   <div class="card" id="contact">
     <h3>联系客服</h3>
-    <p class="note" style="margin-bottom:10px">授权报价、多机部署、批量采购、使用问题，都可以直接加微信。</p>
+    <p class="note" style="margin-bottom:10px">安装问题、运行报错、素材模板、多机部署，都可以直接加微信。</p>
     <div class="linkrow">
       <input class="linkinput" id="wxId" readonly value="DAJNG182">
       <button class="copyb" id="btnCopyWx" type="button">复制微信</button>
     </div>
   </div>
 
-  <div class="foot">© 2026 超人 AI 实验室 · 短视频矩阵工具</div>
+  <div class="foot">© 2026 奇异点AI实验室 · 奇异点AI多维剪辑工具 · MIT 开源</div>
 </div>
 
 <script>
