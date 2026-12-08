@@ -1,18 +1,31 @@
 {
-  "latest": "1.6.87",
+  "latest": "1.6.88",
   "release_date": "2026-12-08",
-  "url": "https://github.com/aessjz/fountion/releases/download/v1.6.87/dvr-1.6.87.exe",
-  "size": 529215325,
-  "sha256": "85ef5b596151daa16a1c80456c8062523206fc869769769cb0df3c18eb5f860d",
+  "url": "https://github.com/aessjz/fountion/releases/download/v1.6.88/dvr-1.6.88.exe",
+  "size": 529217448,
+  "sha256": "101c21eff916a9773c1216ffb5ac879f1f02c57a6b540417262e325ebc8dcd6a",
   "mandatory": false,
   "min_version": "",
   "channel": "stable",
-  "patch": {
-    "from": ["1.6.86"],
-    "from_version": "1.6.86",
-    "url": "https://github.com/aessjz/fountion/releases/download/v1.6.87/dvr-1.6.86-to-1.6.87.patch",
-    "size": 2211535,
-    "sha256": "37c43a174c1993090139bcd6fcb7c25edc3535eb729ac0e0b72e17766cad982c"
-  },
-  "notes": "1.6.87：新增增量更新——以后每次只下载变化的程序文件（本次 2.1MB），不再整包重下；启动自动检查更新、顶栏也能手动检查；更新源与下载均带国内加速兜底；授权服务地址出厂内置，升级后自动上报使用数据与建议；修复语音引擎设置保存后回填成 ZipVoice 的问题；客服微信统一为 aessjz。"
+  "patches": [
+    {
+      "from": [
+        "1.6.87"
+      ],
+      "from_version": "1.6.87",
+      "url": "https://github.com/aessjz/fountion/releases/download/v1.6.88/dvr-1.6.87-to-1.6.88.patch",
+      "size": 1296870,
+      "sha256": "27a9a0ceeadd30119ddfcf387f9032124922dfc75d33c22300206de625a57c60"
+    },
+    {
+      "from": [
+        "1.6.86"
+      ],
+      "from_version": "1.6.86",
+      "url": "https://github.com/aessjz/fountion/releases/download/v1.6.88/dvr-1.6.86-to-1.6.88.patch",
+      "size": 2213576,
+      "sha256": "5e69ea464b0d2ffe86e12b489127eb9aa1b2926abd353ca3a447bd5d0ae550a0"
+    }
+  ],
+  "notes": "1.6.88：更新缓存不再写 C 盘——优先落在 exe 所在盘的 update_cache 目录，空间不足 2GB 时自动换到余量最大的固定盘，最后才回落用户目录；1.6.86 用户约 2.1MB 增量、1.6.87 用户约 1.3MB 增量即可升到位，其余版本走完整包。"
 }
