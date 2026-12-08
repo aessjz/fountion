@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奇异点AI多维剪辑工具 · 一个月的视频，一小时干完</title>
+<style>
+  :root{
+    --bg:#070a12;
+    --panel:#0d1422;
+    --line:rgba(255,255,255,.07);
+    --tx:#eef3fb;
+    --mut:#8395b0;
+    --blue:#4f8cff;
+    --cyan:#22d3ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--tx);
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+  /* ============ 顶部导航 ============ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:#070a12;
+    border-bottom:1px solid var(--line);
+  }
+  .navin{max-width:1240px;margin:0 auto;padding:0 40px;height:66px;display:flex;align-items:center;gap:36px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:15px;letter-spacing:.3px;flex:none}
+  .logo .mark{
+    width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#4f8cff,#22d3ee);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 22px rgba(79,140,255,.42);
+  }
+  .logo .mark svg{width:16px;height:16px}
+  .logo small{display:block;font-size:9px;letter-spacing:2.4px;color:#6d829e;font-weight:500;margin-top:-2px}
+  .navlinks{display:flex;gap:30px;font-size:13.5px;color:#a8b8ce;margin-left:16px}
+  .navlinks a:hover{color:#fff}
+  .navspacer{flex:1}
+  .navbtn{
+    font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:9px;
+    border:1px solid rgba(79,140,255,.34);color:#a9c5ff;background:rgba(79,140,255,.1);
+    transition:.2s;flex:none;
+  }
+  .navbtn:hover{background:rgba(79,140,255,.22);color:#fff}
+
+  /* ============ Hero ============ */
+  header{position:relative;padding:150px 0 0;text-align:center;overflow:hidden}
+  header::before{
+    content:"";position:absolute;inset:-10% -20% auto;height:900px;
+    background:
+      radial-gradient(560px 380px at 50% 6%,rgba(79,140,255,.30),transparent 70%),
+      radial-gradient(700px 460px at 22% 22%,rgba(34,211,238,.14),transparent 72%),
+      radial-gradient(620px 420px at 82% 12%,rgba(122,90,255,.16),transparent 70%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .hero-grid{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 0,#000 0%,transparent 62%);
+    -webkit-mask-image:radial-gradient(circle at 50% 0,#000 0%,transparent 62%);
+  }
+  .pill{
+    position:relative;display:inline-flex;align-items:center;gap:9px;
+    font-size:12.5px;color:#a9c5ff;letter-spacing:.4px;
+    border:1px solid rgba(79,140,255,.28);background:rgba(79,140,255,.09);
+    border-radius:100px;padding:7px 15px 7px 10px;margin-bottom:30px;
+  }
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px #22d3ee}
+  h1{
+    position:relative;font-size:74px;line-height:1.12;letter-spacing:-1.5px;font-weight:800;
+  }
+  h1 .g{
+    background:linear-gradient(96deg,#7fb2ff 0%,#22d3ee 48%,#9b7bff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    position:relative;max-width:660px;margin:26px auto 0;
+    font-size:17.5px;line-height:1.75;color:#93a6c0;
+  }
+  .lede strong{color:#dce6f5;font-weight:600}
+  .hero-actions{position:relative;display:flex;gap:14px;justify-content:center;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;border-radius:12px;
+    font-weight:700;font-size:15.5px;padding:15px 30px;transition:.22s;
+  }
+  .btn-main{
+    background:linear-gradient(135deg,#4f8cff,#22d3ee);color:#04101d;
+    box-shadow:0 14px 40px rgba(79,140,255,.36);
+  }
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(79,140,255,.5)}
+  .btn-main .sz{font-size:12px;font-weight:600;opacity:.72}
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,.13);color:#cfdaeb;background:rgba(255,255,255,.03);
+  }
+  .btn-ghost:hover{border-color:rgba(79,140,255,.45);background:rgba(79,140,255,.08);color:#fff}
+  .under{position:relative;margin-top:20px;font-size:12.5px;color:#67799a}
+  .under span{color:#22d3ee}
+  .under .sep{margin:0 10px;color:#33415a}
+
+  /* 免费承诺条 */
+  .promise{
+    position:relative;display:flex;justify-content:center;flex-wrap:wrap;
+    gap:10px;margin-top:30px;
+  }
+  .promise .pi{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:.2px;color:#e2ecff;
+    border:1px solid rgba(34,211,238,.30);
+    background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(79,140,255,.05));
+    border-radius:9px;padding:9px 14px;
+  }
+  .promise .pi .ok{
+    width:15px;height:15px;border-radius:50%;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:700;color:#04101d;
+    background:linear-gradient(135deg,#22d3ee,#4f8cff);
+  }
+  .promise .pi.hot{
+    border-color:rgba(34,211,238,.62);
+    box-shadow:0 0 0 1px rgba(34,211,238,.18),0 8px 26px -12px rgba(34,211,238,.7);
+    background:linear-gradient(180deg,rgba(34,211,238,.20),rgba(79,140,255,.10));
+  }
+
+  /* 产品截图 */
+  .shot-wrap{position:relative;max-width:1060px;margin:64px auto 0;padding:0 40px 0}
+  .shot{
+    position:relative;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.12);
+    background:#0a1120;
+    box-shadow:
+      0 0 0 1px rgba(79,140,255,.12),
+      0 40px 100px -20px rgba(0,0,0,.85),
+      0 0 120px -30px rgba(79,140,255,.42);
+  }
+  .shot img{display:block;width:100%;height:auto}
+   .shotbar{
+    display:flex;align-items:center;gap:8px;padding:11px 16px;
+    background:rgba(13,20,34,.9);border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .shotbar i{width:9px;height:9px;border-radius:50%;display:block}
+  .shotbar i:nth-child(1){background:#ff5f57}
+  .shotbar i:nth-child(2){background:#febc2e}
+  .shotbar i:nth-child(3){background:#28c840}
+  .shotbar span{margin-left:12px;font-size:11.5px;color:#5d7291;letter-spacing:.5px}
+
+  /* ============ 数字条 ============ */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-top:96px;position:relative;
+  }
+  .stat{padding:38px 26px;position:relative}
+  .stat+.stat::before{content:"";position:absolute;left:0;top:26%;height:48%;width:1px;background:var(--line)}
+  .stat b{display:block;font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1;
+    background:linear-gradient(120deg,#e8f0ff,#7fb2ff 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat b em{font-style:normal;font-size:17px;margin-left:3px;letter-spacing:0}
+  .stat p{margin-top:10px;font-size:13px;color:#7f92ad;letter-spacing:.3px}
+
+  /* ============ 定位（一人公司 / 团队矩阵） ============ */
+  .pos{padding:96px 0 0}
+  .posin{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+  .pos h2{font-size:38px}
+  .pos h2 .g2{
+    background:linear-gradient(96deg,#7fb2ff,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .pos .sectext{max-width:600px}
+  .poscard{
+    border:1px solid var(--line);border-radius:16px;padding:28px 28px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  }
+  .poscard .cap{font-size:11.5px;letter-spacing:2.6px;color:#22d3ee;font-weight:600}
+  .poscard .ttl{margin-top:10px;font-size:17px;font-weight:700;color:#e4edfb}
+  .poscard ul{list-style:none;margin-top:16px}
+  .poscard li{
+    font-size:13.5px;line-height:1.7;color:#95a8c1;padding-left:20px;position:relative;margin:11px 0;
+  }
+  .poscard li::before{
+    content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;
+    background:linear-gradient(135deg,#22d3ee,#4f8cff);opacity:.85;
+  }
+
+  /* ============ 通用区块 ============ */
+  section{padding:110px 0}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:3px;color:#22d3ee;font-weight:600;
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  }
+  .eyebrow::after{content:"";height:1px;flex:1;max-width:80px;background:linear-gradient(90deg,rgba(34,211,238,.6),transparent)}
+  h2{font-size:40px;line-height:1.3;letter-spacing:-.8px;font-weight:750}
+  h2 .dim{color:#6b7d97}
+  .sectext{margin-top:16px;font-size:15.5px;color:#8ea1bb;max-width:640px;line-height:1.8}
+
+  /* 对比 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .vscol{border-radius:16px;padding:30px 30px 26px;position:relative}
+  .vscol.bad{background:rgba(255,90,90,.04);border:1px solid rgba(255,110,110,.16)}
+  .vscol.good{
+    background:linear-gradient(160deg,rgba(34,211,238,.09),rgba(79,140,255,.05));
+    border:1px solid rgba(34,211,238,.32);
+    box-shadow:0 20px 60px -20px rgba(34,211,238,.3);
+  }
+  .vscol h4{font-size:16px;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-weight:650}
+  .vscol h4 .m{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .bad h4 .m{background:rgba(255,110,110,.14);color:#ff8b8b}
+  .good h4 .m{background:rgba(34,211,238,.18);color:#22d3ee}
+  .vscol li{list-style:none;font-size:14px;line-height:1.7;padding-left:20px;position:relative;margin:11px 0;color:#b9c8dd}
+  .vscol li::before{content:"";position:absolute;left:4px;top:9px;width:5px;height:5px;border-radius:50%;background:#4f8cff;opacity:.6}
+  .bad li{color:#b9adad}
+  .bad li::before{background:#ff8b8b;opacity:.5}
+
+  .vsline{
+    margin-top:40px;text-align:center;font-size:30px;font-weight:750;letter-spacing:-.4px;line-height:1.5;
+  }
+  .vsline .hl{background:linear-gradient(90deg,#7fb2ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* 功能 4 列 */
+  .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+  .fcard{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:14px;padding:26px 22px;transition:.25s;
+  }
+  .fcard:hover{transform:translateY(-4px);border-color:rgba(79,140,255,.4);background:linear-gradient(180deg,rgba(79,140,255,.1),rgba(255,255,255,.02))}
+  .fcard .num{font-size:11px;letter-spacing:2px;color:#22d3ee;font-weight:600}
+  .fcard h4{font-size:16px;margin:14px 0 10px;line-height:1.45;font-weight:650}
+  .fcard p{font-size:13px;line-height:1.75;color:#8497b1}
+
+  /* 流程图 */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+  .fstep{padding:24px 0;position:relative}
+  .fstep::before{
+    content:"";position:absolute;top:42px;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,rgba(79,140,255,.5),rgba(34,211,238,.18));opacity:.5
+  }
+  .fstep .k{font-size:11px;letter-spacing:2px;color:#4f8cff;font-weight:600;position:relative;z-index:2;background:var(--bg);display:inline-block;padding-right:10px}
+  .fstep .t{margin-top:16px;font-size:15px;font-weight:600;color:#dbe5f4}
+  .fstep .d{margin-top:7px;font-size:12.5px;color:#7c8fab;line-height:1.6;padding-right:24px}
+
+  /* 免费 + 步骤 */
+  .twocol{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:48px}
+  .box{border-radius:16px;padding:36px 34px}
+  .box.free{
+    background:linear-gradient(150deg,rgba(34,211,238,.08),rgba(79,140,255,.04));
+    border:1px solid rgba(34,211,238,.26);
+  }
+  .box.steps{background:rgba(255,255,255,.032);border:1px solid var(--line)}
+  .box h4{font-size:19px;margin-bottom:16px;font-weight:700}
+  .box.free h4 .big{color:#22d3ee}
+  .box p{font-size:14px;line-height:1.85;color:#9aacc4}
+  .box p+p{margin-top:14px}
+  .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:12px;color:#9dc2ff;border:1px solid rgba(79,140,255,.3);
+    background:rgba(79,140,255,.09);border-radius:7px;padding:5px 11px;
+  }
+  .steplist{counter-reset:s;list-style:none}
+  .steplist li{
+    counter-increment:s;position:relative;padding-left:40px;margin:18px 0;
+    font-size:14px;line-height:1.75;color:#c3d0e2;
+  }
+  .steplist li::before{
+    content:counter(s);position:absolute;left:0;top:0;
+    width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:700;
+    background:rgba(79,140,255,.16);color:#9dc2ff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steplist code{
+    font-family:Consolas,Menlo,monospace;font-size:12px;
+    background:rgba(255,255,255,.07);border-radius:5px;padding:2px 6px;color:#bcd2f2;
+  }
+
+  /* CTA */
+  .cta{
+    position:relative;text-align:center;padding:90px 40px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;inset:auto -10% -60% -10%;height:520px;
+    background:radial-gradient(600px 300px at 50% 100%,rgba(79,140,255,.28),transparent 70%);
+    pointer-events:none;
+  }
+  .cta h2{font-size:44px;letter-spacing:-1px;position:relative}
+  .cta .sub{margin:16px auto 0;font-size:15.5px;color:#8ea1bb;max-width:520px;position:relative}
+  .cta .sub2{margin:10px auto 0;font-size:13px;color:#63788f;max-width:560px;position:relative}
+  .cta .btns{display:flex;gap:14px;justify-content:center;margin-top:36px;position:relative}
+  .wx{margin-top:34px;font-size:13px;color:#6f8199;position:relative}
+  .wx b{color:#22d3ee;letter-spacing:1.5px;font-size:14px}
+
+  /* ============ 定制 ============ */
+  .custable{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:46px}
+  .crow{
+    display:grid;grid-template-columns:.30fr 1fr;gap:22px;align-items:center;
+    padding:18px 30px;border-bottom:1px solid rgba(255,255,255,.06);transition:.2s;
+  }
+  .crow:last-child{border-bottom:none}
+  .crow:hover{background:rgba(79,140,255,.06)}
+  .crow.chd{
+    background:rgba(255,255,255,.04);padding:14px 30px;
+    font-size:11px;letter-spacing:2.2px;color:#5c7091;font-weight:600;
+  }
+  .crow .ck{font-size:14.5px;font-weight:650;color:#e2ecff}
+  .crow span:last-child{font-size:13px;line-height:1.7;color:#8ea1bb}
+
+  .cusprice{
+    display:grid;grid-template-columns:1fr 1.35fr .62fr;gap:0;
+    border:1px solid rgba(34,211,238,.26);border-radius:16px;margin-top:16px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(34,211,238,.09),rgba(79,140,255,.04));
+  }
+  .pcell{padding:26px 30px}
+  .pcell+.pcell{border-left:1px solid rgba(255,255,255,.09)}
+  .pcell .cap{font-size:11px;letter-spacing:2.4px;color:#22d3ee;font-weight:600}
+  .pcell .pr{
+    margin-top:10px;font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.15;
+    background:linear-gradient(120deg,#e8f0ff,#7fb2ff 65%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .pcell .pr span{margin:0 6px;font-weight:600}
+  .pcell .pnote{margin-top:10px;font-size:12.5px;color:#93a6c0}
+  .pcell ul{list-style:none;margin-top:12px}
+  .pcell li{
+    font-size:13px;line-height:1.65;color:#9aacc4;padding-left:16px;position:relative;margin:9px 0;
+  }
+  .pcell li::before{
+    content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;
+    background:#4f8cff;opacity:.7;
+  }
+  .wxcell .cwx{margin-top:12px;font-size:14px;color:#8497b1}
+  .wxcell .cwx b{color:#22d3ee;font-size:16px;letter-spacing:.5px}
+  .wxcell .cwxnote{margin-top:10px;font-size:12px;line-height:1.6;color:#6f8199}
+  .cusflow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+  .custep{padding:26px 0 0;position:relative}
+  .custep::before{
+    content:"";position:absolute;top:5px;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,rgba(34,211,238,.55),rgba(79,140,255,.12));
+  }
+  .custep::after{
+    content:"";position:absolute;top:2px;left:0;width:7px;height:7px;border-radius:50%;
+    background:#22d3ee;box-shadow:0 0 12px rgba(34,211,238,.85);
+  }
+  .custep .n{font-size:11px;letter-spacing:2.4px;color:#22d3ee;font-weight:700}
+  .custep .t{margin-top:12px;font-size:15.5px;font-weight:650;color:#e0eaf8}
+  .custep .d{margin-top:8px;font-size:12.5px;line-height:1.7;color:#7c8fab;padding-right:28px}
+  .cusnote{margin-top:44px;font-size:12.5px;color:#5f7291}
+  .cusnote .fill{
+    display:inline-block;min-width:120px;border-bottom:1px dashed rgba(34,211,238,.55);
+    color:#a9c5ff;
+  }
+
+  footer{padding:44px 0 56px;font-size:12.5px;color:#4e5e75}
+  .footin{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .footin a:hover{color:#8fa3bd}
+
+  @media (max-width:1000px){
+    .wrap,.navin{padding:0 22px}
+    h1{font-size:46px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3)::before{display:none}
+    .feat{grid-template-columns:1fr 1fr}
+    .twocol{grid-template-columns:1fr}
+    .vs{grid-template-columns:1fr}
+    .posin{grid-template-columns:1fr;gap:34px}
+    .cusgrid{grid-template-columns:1fr}
+    .navlinks{display:none}
+    header{padding-top:118px}
+    .shot-wrap{padding:0 22px}
+  }
+  @media (max-width:640px){
+    h1{font-size:34px;letter-spacing:-.6px}
+    .lede{font-size:15px}
+    h2{font-size:27px}
+    section{padding:70px 0}
+    .feat,.flow{grid-template-columns:1fr}
+    .fstep::before{display:none}
+    .cusflow{grid-template-columns:1fr}
+    .custep{padding:22px 0 0}
+    .custep::before,.custep::after{display:none}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .cta .btns{flex-direction:column}
+    .cta h2{font-size:28px}
+    .vsline{font-size:19px}
+    .stats{margin-top:60px}
+    .stat{padding:26px 18px}
+    .stat b{font-size:32px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#fff"/></svg>
+      </div>
+      <div>奇异点AI多维剪辑工具<small>SINGULARITY AI LAB</small></div>
+    </div>
+    <div class="navlinks">
+      <a href="#feat">功能</a>
+      <a href="#flow">怎么用</a>
+      <a href="#free">免费</a>
+      <a href="#custom">Agent / Skill 定制</a>
+    </div>
+    <div class="navspacer"></div>
+    <a class="navbtn" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe">免费下载</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span>Windows 桌面端 · 装在本机 · 断网可用</div>
+    <h1>一个月的视频，<br><span class="g">一小时干完</span></h1>
+    <p class="lede">
+      用你自己的素材做多维混剪。一条素材裂变<b>上百条不重复</b>的成片，<b>15 个平台</b>一次铺开。
+      不是复制，是真正能起量的优质裂变。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe">
+        免费下载 <span class="sz">Windows · 905MB</span>
+      </a>
+      <a class="btn btn-ghost" href="https://ghfast.top/https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe" target="_blank">
+        国内加速下载
+      </a>
+    </div>
+
+    <div class="promise">
+      <div class="pi hot"><span class="ok">✓</span>永久免费 · 永久真免费</div>
+      <div class="pi"><span class="ok">✓</span>无需注册 · 不用登录</div>
+      <div class="pi"><span class="ok">✓</span>无授权码 · 无试用期</div>
+      <div class="pi"><span class="ok">✓</span>下载即用 · 解压就剪</div>
+    </div>
+
+    <p class="under">
+      安装包已内置运行环境与全部模型<span class="sep">|</span>不用配环境<span class="sep">|</span>全程本地运行，素材不上传
+    </p>
+  </div>
+
+  <div class="shot-wrap">
+    <div class="shot">
+      <div class="shotbar"><i></i><i></i><i></i><span>奇异点AI多维剪辑工具 · 超级视频混剪</span></div>
+      <img src="../images/mix_hero.png" alt="超级视频混剪界面">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>15</b><p>个平台一次分发</p></div>
+    <div class="stat"><b>500<em>条</em></b><p>单日成片上限</p></div>
+    <div class="stat"><b>1<em>h</em></b><p>干完一个月的量</p></div>
+    <div class="stat"><b>0<em>元</em></b><p>永久免费 · 无授权码</p></div>
+  </div>
+</div>
+
+<section class="pos">
+  <div class="wrap posin">
+    <div>
+      <div class="eyebrow">POSITIONING</div>
+      <h2>一人公司、团队矩阵的<br><span class="g2">超级工具</span></h2>
+      <p class="sectext">
+        不需要编剧、剪辑、投放三个人分工。一个人管素材和账号，选题、成片、分发全部在本机跑完。
+        <b>越用越顺手，越用效率越高</b>——素材库越积越厚，模板越用越准，同样的时间，出的片子越来越多。
+      </p>
+    </div>
+    <div class="poscard">
+      <div class="cap">GROWING CURVE</div>
+      <div class="ttl">时间越久，越值钱</div>
+      <ul>
+        <li>第 1 周：跑通「素材 → 成片 → 分发」，出第一批片子</li>
+        <li>第 1 月：素材库成型，同类选题直接复用</li>
+        <li>往后：模板、封面、标题越用越准，同样时间出片翻倍</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">WHY IT MATTERS</div>
+    <h2>复制的时代结束了，<br><span class="dim">能过查重的混剪才叫裂变。</span></h2>
+    <p class="sectext">
+      平台不鼓励照抄，只奖励原创的多样性。同一个模板、同一段开场、同一条片子改标题重复发，
+      发得越多账号越沉。真正能起量的，是每条都长不一样的素材裂变。
+    </p>
+
+    <div class="vs">
+      <div class="vscol bad">
+        <h4><span class="m">✕</span>复制式裂变：套模板 / 搬运 / 一张脸重复发</h4>
+        <ul>
+          <li>同一批素材、同一段开场、同一条片子，改个标题重复发</li>
+          <li>平台一眼识别：同质化、搬运、低质内容</li>
+          <li>发得越多越限流，账号权重越做越低</li>
+        </ul>
+      </div>
+      <div class="vscol good">
+        <h4><span class="m">✓</span>优质混剪裂变：本软件</h4>
+        <ul>
+          <li>素材是你自己的，镜头、开头、节奏、封面、配乐逐条不同</li>
+          <li>每条都是新内容，过查重、经得起人工看</li>
+          <li>发得越多账号越稳，平台才敢持续给量</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="vsline">过去一天做一条，现在<span class="hl">一天做一百条</span>。</p>
+  </div>
+</section>
+
+<section id="feat" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">WHAT IT DOES</div>
+    <h2>软件在做的四件事</h2>
+    <div class="feat">
+      <div class="fcard">
+        <div class="num">01 / 裂变</div>
+        <h4>一条素材，裂变几百条成片</h4>
+        <p>同一批画面，自动组合不同开头、封面、配乐与时长节奏。每条都不一样，而不是把同一条重复发出去。</p>
+      </div>
+      <div class="fcard">
+        <div class="num">02 / 提效</div>
+        <h4>文案直出成片，字幕封面全自动</h4>
+        <p>一段文字或一段录音，自动拆句、配字幕、套封面、出成片。不用拍摄、不用补光、不用重录。</p>
+      </div>
+      <div class="fcard">
+        <div class="num">03 / 分发</div>
+        <h4>15 个平台，一次铺完</h4>
+        <p>账号托管登录，成片按平台规则一次性分发，标题、话题、封面分别填。抖音、小红书、B 站已适配稳定。</p>
+      </div>
+      <div class="fcard">
+        <div class="num">04 / 复利</div>
+        <h4>本地素材库，越用越值钱</h4>
+        <p>画面、封面、BGM、文案、模板统一入库。经验不再一次性消耗，而是沉淀成可反复调用的资产。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">THE AMPLIFIER</div>
+    <h2>流量放大器：素材进，成片铺出</h2>
+    <div class="flow">
+      <div class="fstep">
+        <div class="k">STEP 01</div>
+        <div class="t">一批原始素材</div>
+        <div class="d">自己的画面、自己的素材，不依赖别人给脸</div>
+      </div>
+      <div class="fstep">
+        <div class="k">STEP 02</div>
+        <div class="t">优质混剪成百版</div>
+        <div class="d">镜头、节奏、转场、封面逐条重组</div>
+      </div>
+      <div class="fstep">
+        <div class="k">STEP 03</div>
+        <div class="t">按平台补齐标题封面</div>
+        <div class="d">一次填好，各平台自动适配字数与标签</div>
+      </div>
+      <div class="fstep">
+        <div class="k">STEP 04</div>
+        <div class="t">15 平台同时铺开</div>
+        <div class="d">上千个曝光位，一小时内铺满</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="free" style="padding-top:0">
+    <div class="eyebrow">FREE · FOREVER</div>
+    <h2>免费版不是体验版。</h2>
+    <p class="sectext">
+      15 个平台发布、无限次导出、批量混剪、本地素材库、字幕与封面生成——全部开放，
+      没有一项锁在付费墙后面。不需要授权码，不需要激活，没有试用倒计时。
+    </p>
+
+    <div class="twocol">
+      <div class="box free">
+        <h4>装在自己电脑上，<span class="big">剪得越多越省钱</span></h4>
+        <p>不买云算力、不按条抽成、不卖账号名额。所有运算在你本机跑，断网也能剪，素材一个字节都不上传。</p>
+        <p>安装包 905MB，把 Python 运行时、ffmpeg、语音识别模型一次打包在内——不用配环境，也不用再下几十 G 模型。</p>
+        <div class="tags">
+          <span class="tag">永久免费</span>
+          <span class="tag">无授权码 · 无试用</span>
+          <span class="tag">不限导出次数</span>
+          <span class="tag">断网可用</span>
+          <span class="tag">模型全部内置</span>
+          <span class="tag">永久免费更新</span>
+        </div>
+      </div>
+      <div class="box steps">
+        <h4>三步装好，今天就能开始铺</h4>
+        <ol class="steplist">
+          <li>下载 <code>Setup.exe</code>（905MB），运行环境、ffmpeg、全部模型都在里面。</li>
+          <li>双击运行，选一个目录（别放 <code>C:\Program Files</code>），自动解压并启动。</li>
+          <li>进「视频库」放素材 → 「混剪」批量出片 → 「发布」勾选平台。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="custom" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">CUSTOM · AGENT &amp; SKILL</div>
+    <h2>Agent / Skill 定制，<br><span class="dim">把你自己的业务流程跑起来。</span></h2>
+    <p class="sectext">
+      软件本身永久免费。要把你自己的业务做成能跑的 Agent 或 Skill，我们按需定制——
+      完全基于企业或个人的真实需求开发，也支持 OEM 换标与私有化部署。
+    </p>
+
+    <div class="cusgrid">
+      <div class="custable">
+        <div class="crow chd"><span>可定制功能</span><span>交付内容</span></div>
+        <div class="crow"><span class="ck">数字人</span><span>形象、口播、批量成片，按你的素材、场景与话术定制</span></div>
+        <div class="crow"><span class="ck">声音克隆</span><span>音色复刻与批量配音，配套字幕、封面与分发链路</span></div>
+        <div class="crow"><span class="ck">AI 电商</span><span>按企业业务流程定制 Skill / Agent，打通选品、内容、上架、分发</span></div>
+        <div class="crow"><span class="ck">Agent 工作流</span><span>把多步人工流程串成一条流水线，交给机器自动跑</span></div>
+        <div class="crow"><span class="ck">OEM 定制</span><span>换标换皮、改界面与功能模块，装到你自己的服务器</span></div>
+      </div>
+
+      <div class="cusprice">
+        <div class="cap">PRICE RANGE</div>
+        <div class="pr">¥1万<span>–</span>100万</div>
+        <p>按需求复杂度、集成深度与交付周期评估，单个项目费用不低于 1 万元。</p>
+        <div class="cwx">咨询微信 <b>aessjz</b></div>
+      </div>
+    </div>
+
+    <div class="cusflow">
+      <div class="custep">
+        <div class="n">STEP 01</div>
+        <div class="t">业务流程分析</div>
+        <div class="d">先把你的业务、账号、内容链路拆清楚，找出真正能自动化的环节</div>
+      </div>
+      <div class="custep">
+        <div class="n">STEP 02</div>
+        <div class="t">需求与方案</div>
+        <div class="d">输出功能清单、交付边界与报价，确认清楚再开工</div>
+      </div>
+      <div class="custep">
+        <div class="n">STEP 03</div>
+        <div class="t">功能开发</div>
+        <div class="d">定制模块开发，并和你现有系统、账号打通，全过程可验收</div>
+      </div>
+      <div class="custep">
+        <div class="n">STEP 04</div>
+        <div class="t">落地调优与维护</div>
+        <div class="d">上线跑通、按真实数据调参，交付之后继续维护</div>
+      </div>
+    </div>
+
+    <div class="cusnote">服务与合同主体：北京<span class="fill"></span>科技发展有限公司</div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>把一个月，压进一小时</h2>
+  <p class="sub">一人公司、团队矩阵的超级工具 · 越用越顺手，越用效率越高</p>
+  <p class="sub2">Windows 10 / 11 64 位 · 一个 exe 搞定 · 永久免费 · 无需注册</p>
+  <div class="btns">
+    <a class="btn btn-main" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe">
+      免费下载 <span class="sz">905MB</span>
+    </a>
+    <a class="btn btn-ghost" href="https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/ShortsMatrixTool-1.6.86-Portable.zip">
+      便携版 zip · 907MB
+    </a>
+  </div>
+  <p class="wx">安装问题、素材模板、多机部署：客服微信 <b>DAJNG182</b></p>
+</div>
+
+<footer>
+  <div class="wrap footin">
+    <div>© 2026 奇异点AI实验室 · 奇异点AI多维剪辑工具</div>
+    <div style="display:flex;gap:24px">
+      <a href="https://github.com/aessjz/shorts-matrix-tool" target="_blank">GitHub</a>
+      <a href="https://aessjz.github.io/fountion/detail.html" target="_blank">产品详情</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
