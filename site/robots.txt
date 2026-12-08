@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /site.zip
+Sitemap: http://qiyidianai.com/sitemap.xml
