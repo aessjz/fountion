@@ -7,16 +7,6 @@
   "mandatory": false,
   "min_version": "",
   "channel": "stable",
-  "patches": [
-    {
-      "from": [
-        "1.6.87"
-      ],
-      "from_version": "1.6.87",
-      "url": "https://github.com/aessjz/fountion/releases/download/v1.6.89/dvr-1.6.87-to-1.6.89.patch",
-      "size": 1537748,
-      "sha256": "69bfb774d8365c958d0667c452a3c093fd6efcf545c8c06022e0a1c95d3cb1cf"
-    }
-  ],
+  "patches": [],
   "notes": "1.6.89：收费模式恢复为个人版 / 团队版 × 1 年版 / 3 年版 / 永久版，取消免费版与试用，所有版本均需授权码激活；1.6.87 用户约 1.5MB 增量即可升级，其余版本走完整包。"
 }
