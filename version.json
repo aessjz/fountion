@@ -1,9 +1,9 @@
 {
-  "latest": "1.6.88",
-  "release_date": "2026-12-08",
-  "url": "https://github.com/aessjz/fountion/releases/download/v1.6.88/dvr-1.6.88.exe",
-  "size": 529217448,
-  "sha256": "101c21eff916a9773c1216ffb5ac879f1f02c57a6b540417262e325ebc8dcd6a",
+  "latest": "1.6.89",
+  "release_date": "2026-12-12",
+  "url": "https://github.com/aessjz/fountion/releases/download/v1.6.89/dvr-1.6.89.exe",
+  "size": 529218846,
+  "sha256": "a533a61ae6ddcacef72751e672996baf3c731e1cbe26e4bcd4e12621b31d2240",
   "mandatory": false,
   "min_version": "",
   "channel": "stable",
@@ -13,19 +13,10 @@
         "1.6.87"
       ],
       "from_version": "1.6.87",
-      "url": "https://github.com/aessjz/fountion/releases/download/v1.6.88/dvr-1.6.87-to-1.6.88.patch",
-      "size": 1296870,
-      "sha256": "27a9a0ceeadd30119ddfcf387f9032124922dfc75d33c22300206de625a57c60"
-    },
-    {
-      "from": [
-        "1.6.86"
-      ],
-      "from_version": "1.6.86",
-      "url": "https://github.com/aessjz/fountion/releases/download/v1.6.88/dvr-1.6.86-to-1.6.88.patch",
-      "size": 2213576,
-      "sha256": "5e69ea464b0d2ffe86e12b489127eb9aa1b2926abd353ca3a447bd5d0ae550a0"
+      "url": "https://github.com/aessjz/fountion/releases/download/v1.6.89/dvr-1.6.87-to-1.6.89.patch",
+      "size": 1537748,
+      "sha256": "69bfb774d8365c958d0667c452a3c093fd6efcf545c8c06022e0a1c95d3cb1cf"
     }
   ],
-  "notes": "1.6.88：更新缓存不再写 C 盘——优先落在 exe 所在盘的 update_cache 目录，空间不足 2GB 时自动换到余量最大的固定盘，最后才回落用户目录；1.6.86 用户约 2.1MB 增量、1.6.87 用户约 1.3MB 增量即可升到位，其余版本走完整包。"
+  "notes": "1.6.89：收费模式恢复为个人版 / 团队版 × 1 年版 / 3 年版 / 永久版，取消免费版与试用，所有版本均需授权码激活；1.6.87 用户约 1.5MB 增量即可升级，其余版本走完整包。"
 }
