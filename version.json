@@ -1,12 +1,12 @@
 {
-  "latest": "1.6.89",
-  "release_date": "2026-12-12",
-  "url": "https://github.com/aessjz/fountion/releases/download/v1.6.89/dvr-1.6.89.exe",
-  "size": 529218846,
-  "sha256": "a533a61ae6ddcacef72751e672996baf3c731e1cbe26e4bcd4e12621b31d2240",
-  "mandatory": false,
   "min_version": "",
-  "channel": "stable",
+  "notes": "1.6.90：修复混剪任务正常运行却反复提示「视频不存在」（本地记录改为原子写入、状态轮询静默重试、任务失联自动收尾）；视频库记录自动归档瘦身，历史不丢。",
   "patches": [],
-  "notes": "1.6.89：收费模式恢复为个人版 / 团队版 × 1 年版 / 3 年版 / 永久版，取消免费版与试用，所有版本均需授权码激活；1.6.87 用户约 1.5MB 增量即可升级，其余版本走完整包。"
+  "latest": "1.6.90",
+  "mandatory": false,
+  "url": "https://github.com/aessjz/fountion/releases/download/v1.6.90/dvr-1.6.90.exe",
+  "release_date": "2026-12-24",
+  "sha256": "e509ea72d28d37f7f8c699bbb667ada1691ca73dba310c7da332dafc60a7c55c",
+  "channel": "stable",
+  "size": 479836055
 }
